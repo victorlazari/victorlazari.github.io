@@ -3,289 +3,1730 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Victor Lazari - IT Leader, Developer, Cloud Specialist" />
-  <title>Victor Lazari</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <meta name="description" content="Victor Lazari - DevOps Engineer, AI Enthusiast, Cloud Architect" />
+  <title>Victor Lazari | DevOps & AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-color: #ffffff;
-      --text-color: #333;
-      --accent1: #ffb86b; /* pastel orange */
-      --accent2: #b39ddb; /* pastel purple */
-      --accent3: #81d4fa; /* pastel blue */
-      --icon-hover-scale: 1.15;
-      --transition-speed: 0.3s;
+      --bg-primary: #0a0e17;
+      --bg-secondary: #111827;
+      --bg-card: #1a1f2e;
+      --bg-card-hover: #252b3d;
+      --text-primary: #f0f4f8;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-cyan: #22d3ee;
+      --accent-cyan-dim: rgba(34, 211, 238, 0.15);
+      --accent-magenta: #f472b6;
+      --accent-orange: #fb923c;
+      --accent-green: #4ade80;
+      --accent-purple: #a78bfa;
+      --gradient-cyber: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+      --gradient-warm: linear-gradient(135deg, var(--accent-orange), var(--accent-magenta));
+      --gradient-cool: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-sans: 'Outfit', sans-serif;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
+
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Inter', sans-serif;
-      margin: 0;
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      line-height: 1.6;
+      font-family: var(--font-sans);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      overflow-x: hidden;
     }
+
+    /* Animated Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(150px);
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-glow-1 {
+      top: -200px;
+      right: -100px;
+      background: var(--accent-cyan);
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .bg-glow-2 {
+      bottom: -200px;
+      left: -100px;
+      background: var(--accent-magenta);
+      animation: float 25s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      33% { transform: translate(30px, -30px); }
+      66% { transform: translate(-20px, 20px); }
+    }
+
+    /* Header */
     header {
+      position: relative;
+      z-index: 10;
+      padding: 6rem 2rem 4rem;
       text-align: center;
-      padding: 3rem 1rem;
-      background: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3));
-      color: #fff;
-      animation: fadeIn 1s ease forwards;
     }
-    header h1 {
-      margin: 0;
-      font-size: 2.8rem;
+
+    .header-content {
+      max-width: 800px;
+      margin: 0 auto;
+      animation: fadeInUp 1s ease forwards;
     }
-    header p {
-      font-size: 1.2rem;
-      max-width: 700px;
-      margin: 1rem auto 0;
-      font-weight: 500;
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    main {
-      max-width: 900px;
-      margin: 2rem auto 3rem;
-      padding: 0 1rem;
-      animation: fadeIn 1.5s ease forwards;
+
+    .avatar-ring {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 2rem;
+      border-radius: 50%;
+      padding: 4px;
+      background: var(--gradient-cyber);
+      animation: pulse-ring 3s ease-in-out infinite;
     }
-    section {
-      margin-bottom: 2rem;
+
+    @keyframes pulse-ring {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.4); }
+      50% { box-shadow: 0 0 0 15px rgba(34, 211, 238, 0); }
     }
-    h2 {
-      font-weight: 700;
-      font-size: 1.8rem;
-      color: var(--accent2);
-      margin-bottom: 0.75rem;
-      border-bottom: 3px solid var(--accent1);
-      padding-bottom: 0.2rem;
-      max-width: fit-content;
-    }
-    p {
-      font-weight: 400;
-      font-size: 1rem;
-      color: var(--text-color);
-    }
-    .social-links {
-      margin-top: 1rem;
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-primary);
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 800;
+      background: var(--bg-secondary);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      background: var(--gradient-cyber);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .tagline span {
+      color: var(--accent-cyan);
+    }
+
+    .bio {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+    }
+
+    /* Social Links */
+    .social-links {
+      display: flex;
       justify-content: center;
       gap: 1rem;
+      flex-wrap: wrap;
     }
-    .social-links a {
-      text-decoration: none;
-      color: var(--accent3);
-      font-weight: 600;
-      font-size: 1.1rem;
-      transition: color var(--transition-speed);
-    }
-    .social-links a:hover {
-      color: var(--accent2);
-    }
-    footer {
-      background-color: #f8f9fa;
-      padding: 2rem 1rem;
-      text-align: center;
-      font-size: 0.9rem;
-      color: #555;
-      box-shadow: inset 0 1px 4px rgb(0 0 0 / 0.05);
-    }
-    footer h3 {
-      margin-bottom: 1rem;
-      text-align: left;
-      color: var(--accent2);
-      font-weight: 700;
-      font-size: 1.3rem;
-    }
-    .icons-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
-      gap: 0.7rem;
-      justify-items: center;
+
+    .social-link {
+      display: inline-flex;
       align-items: center;
-      max-width: 900px;
-      margin: 0 auto 1.5rem;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      border-radius: 8px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      transition: var(--transition);
     }
-    .icons-grid a {
-      display: inline-block;
+
+    .social-link:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(34, 211, 238, 0.15);
+    }
+
+    .social-link svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* Main Content */
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* Section Styling */
+    section {
+      margin-bottom: 4rem;
+      animation: fadeInUp 0.8s ease forwards;
+      animation-fill-mode: both;
+    }
+
+    section:nth-child(2) { animation-delay: 0.1s; }
+    section:nth-child(3) { animation-delay: 0.2s; }
+    section:nth-child(4) { animation-delay: 0.3s; }
+    section:nth-child(5) { animation-delay: 0.4s; }
+    section:nth-child(6) { animation-delay: 0.5s; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .section-icon.ai { background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(167, 139, 250, 0.2)); }
+    .section-icon.devops { background: linear-gradient(135deg, rgba(74, 222, 128, 0.2), rgba(34, 211, 238, 0.2)); }
+    .section-icon.cloud { background: linear-gradient(135deg, rgba(251, 146, 60, 0.2), rgba(244, 114, 182, 0.2)); }
+    .section-icon.data { background: linear-gradient(135deg, rgba(167, 139, 250, 0.2), rgba(244, 114, 182, 0.2)); }
+    .section-icon.testing { background: linear-gradient(135deg, rgba(74, 222, 128, 0.2), rgba(251, 146, 60, 0.2)); }
+    .section-icon.tools { background: linear-gradient(135deg, rgba(244, 114, 182, 0.2), rgba(34, 211, 238, 0.2)); }
+    .section-icon.learning { background: linear-gradient(135deg, rgba(251, 146, 60, 0.2), rgba(74, 222, 128, 0.2)); }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    h2 small {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-top: 0.25rem;
+    }
+
+    /* Tech Grid */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .tech-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tech-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gradient-cyber);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .tech-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.3);
+    }
+
+    .tech-card:hover::before {
+      opacity: 1;
+    }
+
+    .tech-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .tech-card-icon {
       width: 40px;
       height: 40px;
-      transition: transform var(--transition-speed), filter var(--transition-speed);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(34, 211, 238, 0.1);
     }
-    .icons-grid a:hover {
-      transform: scale(var(--icon-hover-scale));
-      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.15));
+
+    .tech-card-icon img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
     }
-    .buy-coffee {
-      margin-top: 1rem;
+
+    .tech-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
     }
-    .buy-coffee img {
+
+    .tech-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.25rem 0.5rem;
+      background: rgba(34, 211, 238, 0.1);
+      border-radius: 4px;
+      color: var(--accent-cyan);
+    }
+
+    .tech-tag.orange { background: rgba(251, 146, 60, 0.1); color: var(--accent-orange); }
+    .tech-tag.green { background: rgba(74, 222, 128, 0.1); color: var(--accent-green); }
+    .tech-tag.purple { background: rgba(167, 139, 250, 0.1); color: var(--accent-purple); }
+    .tech-tag.magenta { background: rgba(244, 114, 182, 0.1); color: var(--accent-magenta); }
+
+    /* Course Cards */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .course-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 1.5rem;
+      position: relative;
+      transition: var(--transition);
+      overflow: hidden;
+    }
+
+    .course-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .course-card.completed::before { background: var(--accent-green); opacity: 1; }
+    .course-card.in-progress::before { background: var(--accent-cyan); opacity: 1; }
+    .course-card.upcoming::before { background: var(--accent-orange); opacity: 1; }
+    .course-card.planned::before { background: var(--accent-purple); opacity: 1; }
+
+    .course-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .course-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .course-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .course-status {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .course-status.completed { background: rgba(74, 222, 128, 0.15); color: var(--accent-green); }
+    .course-status.in-progress { background: rgba(34, 211, 238, 0.15); color: var(--accent-cyan); }
+    .course-status.upcoming { background: rgba(251, 146, 60, 0.15); color: var(--accent-orange); }
+    .course-status.planned { background: rgba(167, 139, 250, 0.15); color: var(--accent-purple); }
+
+    .course-provider {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .course-provider svg {
+      width: 14px;
+      height: 14px;
+      opacity: 0.7;
+    }
+
+    .course-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .course-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .course-meta-item svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0.6;
+    }
+
+    .course-description {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-top: 0.5rem;
+    }
+
+    .language-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.8rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .language-badge:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(251, 146, 60, 0.3);
+    }
+
+    .language-badge span {
+      font-size: 1.1rem;
+    }
+
+    .learning-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    /* Certificate Modal */
+    .cert-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .cert-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cert-modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+    }
+
+    .cert-modal-content {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      max-height: 90vh;
+      background: var(--bg-card);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 16px;
+      overflow: hidden;
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cert-modal.active .cert-modal-content {
+      transform: scale(1) translateY(0);
+    }
+
+    .cert-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .cert-modal-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cert-modal-title svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent-green);
+    }
+
+    .cert-modal-close {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      color: var(--text-secondary);
       cursor: pointer;
-      transition: transform var(--transition-speed);
-    }
-    .buy-coffee img:hover {
-      transform: scale(1.05);
-    }
-
-    @keyframes fadeIn {
-      from {opacity: 0; transform: translateY(15px);}
-      to {opacity: 1; transform: translateY(0);}
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
     }
 
-    /* Responsive tweaks */
-    @media (max-width: 600px) {
-      header h1 {
+    .cert-modal-close:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    .cert-modal-close svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .cert-modal-body {
+      flex: 1;
+      padding: 0;
+      overflow: hidden;
+      min-height: 500px;
+    }
+
+    .cert-modal-body iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 500px;
+      border: none;
+    }
+
+    .cert-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      background: var(--bg-secondary);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .cert-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .cert-btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+    }
+
+    .cert-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    .cert-btn-primary {
+      background: var(--accent-green);
+      color: var(--bg-primary);
+      font-weight: 600;
+    }
+
+    .cert-btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .cert-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Clickable course card */
+    .course-card.has-cert {
+      cursor: pointer;
+    }
+
+    .course-card.has-cert::after {
+      content: '';
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      width: 24px;
+      height: 24px;
+      background: rgba(74, 222, 128, 0.15);
+      border-radius: 6px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234ade80'%3E%3Cpath d='M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 9h-2v2H9v-2H7v-2h2V7h2v2h2v2zm-1-8.5V8h5.5L12 2.5z'/%3E%3C/svg%3E");
+      background-size: 16px;
+      background-repeat: no-repeat;
+      background-position: center;
+      opacity: 0.7;
+      transition: var(--transition);
+    }
+
+    .course-card.has-cert:hover::after {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    @media (max-width: 768px) {
+      .cert-modal {
+        padding: 1rem;
+      }
+
+      .cert-modal-content {
+        max-height: 85vh;
+      }
+
+      .cert-modal-body {
+        min-height: 400px;
+      }
+
+      .cert-modal-body iframe {
+        min-height: 400px;
+      }
+    }
+
+    /* AI Focus Section */
+    .ai-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .ai-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .ai-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(34, 211, 238, 0.4);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .ai-card-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1rem;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(167, 139, 250, 0.15));
+    }
+
+    .ai-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .ai-card p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Stats Section */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      background: var(--gradient-cyber);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-family: var(--font-mono);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Icon Grid */
+    .icon-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .icon-item {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .icon-item:hover {
+      transform: scale(1.15) rotate(-5deg);
+      background: var(--bg-card-hover);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 8px 25px rgba(34, 211, 238, 0.2);
+    }
+
+    .icon-item img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      filter: grayscale(0.2);
+      transition: var(--transition);
+    }
+
+    .icon-item:hover img {
+      filter: grayscale(0);
+    }
+
+    /* Terminal Block */
+    .terminal {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 2rem;
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+    }
+
+    .terminal-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .terminal-dot.red { background: #ff5f56; }
+    .terminal-dot.yellow { background: #ffbd2e; }
+    .terminal-dot.green { background: #27c93f; }
+
+    .terminal-title {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .terminal-body {
+      padding: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+
+    .terminal-line {
+      margin-bottom: 0.5rem;
+    }
+
+    .terminal-prompt {
+      color: var(--accent-green);
+    }
+
+    .terminal-command {
+      color: var(--accent-cyan);
+    }
+
+    .terminal-output {
+      color: var(--text-muted);
+      padding-left: 1rem;
+    }
+
+    .terminal-comment {
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 4rem 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-cta {
+      margin-bottom: 2rem;
+    }
+
+    .footer-cta h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-cta p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      background: var(--gradient-cyber);
+      border: none;
+      border-radius: 8px;
+      color: var(--bg-primary);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(34, 211, 238, 0.3);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .footer-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .footer-link:hover {
+      color: var(--accent-cyan);
+    }
+
+    .copyright {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .copyright span {
+      color: var(--accent-cyan);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        padding: 4rem 1.5rem 3rem;
+      }
+
+      .avatar-ring {
+        width: 100px;
+        height: 100px;
+      }
+
+      .avatar {
         font-size: 2rem;
       }
-      header p {
-        font-size: 1rem;
+
+      main {
+        padding: 1rem;
       }
-      h2 {
-        font-size: 1.4rem;
+
+      .tech-grid {
+        grid-template-columns: 1fr;
       }
-      .social-links a {
-        font-size: 1rem;
+
+      .ai-showcase {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .social-links {
+        gap: 0.5rem;
+      }
+
+      .social-link {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.75rem;
+      }
+
+      .terminal-body {
+        font-size: 0.75rem;
+        overflow-x: auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .ai-showcase {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
   </style>
 </head>
 <body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
   <header>
-    <h1>Victor Lazari</h1>
-    <p>IT Leader • Cloud Specialist • Developer • Automation Enthusiast</p>
+    <div class="header-content">
+      <div class="avatar-ring">
+        <div class="avatar">VL</div>
+      </div>
+      <h1>Victor Lazari</h1>
+      <p class="tagline"><span>&gt;</span> DevOps Engineer <span>|</span> AI Enthusiast <span>|</span> Cloud Architect</p>
+      <p class="bio">
+        18+ years building mission-critical systems. Currently engineering financial infrastructure with Kubernetes, 
+        automating everything with AI assistants, and pushing the boundaries of what's possible with modern observability stacks.
+      </p>
+      <div class="social-links">
+        <a href="https://linkedin.com/in/victorlazari" target="_blank" rel="noopener" class="social-link">
+          <svg viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/victorlazari" target="_blank" rel="noopener" class="social-link">
+          <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
+          GitHub
+        </a>
+        <a href="https://x.com/victorlazari" target="_blank" rel="noopener" class="social-link">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          X
+        </a>
+        <a href="https://medium.com/@lazari" target="_blank" rel="noopener" class="social-link">
+          <svg viewBox="0 0 24 24"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+          Medium
+        </a>
+        <a href="mailto:victorlazari@me.com" class="social-link">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          Email
+        </a>
+      </div>
+    </div>
   </header>
 
   <main>
+    <!-- AI & LLM Section -->
     <section>
-      <h2>About Me</h2>
-      <p>
-        With over 18 years in IT and 6+ years at Dock, I lead teams managing mission-critical
-        payment systems like PIX and Core Banking. My work blends AWS cloud expertise,
-        automation tools, and process optimization to boost performance and scalability.
-        Known for clear communication and SLA-focused delivery, I strengthen client
-        relationships and foster knowledge-sharing internally. Passionate about technology-driven
-        transformation, I aim to build reliable, scalable, and customer-centric solutions worldwide.
-      </p>
+      <div class="section-header">
+        <div class="section-icon ai">🤖</div>
+        <h2>AI-Powered Development<small>// daily drivers for 10x productivity</small></h2>
+      </div>
+
+      <div class="ai-showcase">
+        <div class="ai-card">
+          <div class="ai-card-icon">🎯</div>
+          <h3>Cursor</h3>
+          <p>Primary IDE</p>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-icon">🧠</div>
+          <h3>Claude</h3>
+          <p>Anthropic</p>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-icon">💬</div>
+          <h3>GPT-4</h3>
+          <p>OpenAI</p>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-icon">💎</div>
+          <h3>Gemini</h3>
+          <p>Google DeepMind</p>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-icon">🔮</div>
+          <h3>Manus</h3>
+          <p>AI Agent</p>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-icon">💻</div>
+          <h3>VS Code</h3>
+          <p>+ Copilot</p>
+        </div>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">🔗</div>
+            <h3>MCP Servers</h3>
+          </div>
+          <p>Building custom Model Context Protocol servers for enhanced AI workflows and tool integrations.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">lerian-mcp-memory</span>
+            <span class="tech-tag purple">Context Management</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">⚡</div>
+            <h3>AI Agents</h3>
+          </div>
+          <p>Leveraging autonomous agents for complex multi-step tasks, code reviews, and infrastructure automation.</p>
+          <div class="tech-tags">
+            <span class="tech-tag magenta">Autonomous</span>
+            <span class="tech-tag">Tool Calling</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">📝</div>
+            <h3>Prompt Engineering</h3>
+          </div>
+          <p>Crafting system prompts and agent instructions for DevOps, technical writing, and project management.</p>
+          <div class="tech-tags">
+            <span class="tech-tag orange">Custom Prompts</span>
+            <span class="tech-tag">Ring Templates</span>
+          </div>
+        </div>
+      </div>
     </section>
 
+    <!-- DevOps & Kubernetes Section -->
     <section>
-      <h2>Currently Learning</h2>
-      <p>
-        Exploring artificial intelligence, large language models, and the best practices for
-        integrating cutting-edge AI solutions into business environments.
-      </p>
+      <div class="section-header">
+        <div class="section-icon devops">☸️</div>
+        <h2>Container Orchestration<small>// kubernetes & cloud-native stack</small></h2>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">
+              <img src="https://www.vectorlogo.zone/logos/kubernetes/kubernetes-icon.svg" alt="Kubernetes">
+            </div>
+            <h3>Kubernetes</h3>
+          </div>
+          <p>Production-grade clusters with HPA, PDB, rolling updates, and advanced scheduling strategies.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Deployments</span>
+            <span class="tech-tag">StatefulSets</span>
+            <span class="tech-tag green">HPA</span>
+            <span class="tech-tag">PDB</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">
+              <img src="https://helm.sh/img/helm.svg" alt="Helm">
+            </div>
+            <h3>Helm Charts</h3>
+          </div>
+          <p>Custom charts for Midaz, plugins, and observability stack with templated configurations.</p>
+          <div class="tech-tags">
+            <span class="tech-tag purple">midaz</span>
+            <span class="tech-tag purple">plugin-crm</span>
+            <span class="tech-tag purple">plugin-fees</span>
+            <span class="tech-tag purple">reporter</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">
+              <img src="https://www.vectorlogo.zone/logos/docker/docker-icon.svg" alt="Docker">
+            </div>
+            <h3>Docker</h3>
+          </div>
+          <p>Multi-stage builds, security hardening, and optimized container images for Go & Node.js.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Multi-stage</span>
+            <span class="tech-tag orange">Security</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">
+              <img src="https://raw.githubusercontent.com/cncf/artwork/master/projects/argo/icon/color/argo-icon-color.svg" alt="ArgoCD">
+            </div>
+            <h3>GitOps</h3>
+          </div>
+          <p>Declarative infrastructure with ArgoCD, automated rollouts, and environment promotion.</p>
+          <div class="tech-tags">
+            <span class="tech-tag green">ArgoCD</span>
+            <span class="tech-tag">CI/CD</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-header">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="terminal-title">k9s — midaz namespace</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-line">
+            <span class="terminal-prompt">➜</span> <span class="terminal-command">helm upgrade midaz lerianstudio/midaz -n midaz --values values-prod.yaml</span>
+          </div>
+          <div class="terminal-line">
+            <span class="terminal-output">Release "midaz" has been upgraded. Happy Helming!</span>
+          </div>
+          <div class="terminal-line">
+            <span class="terminal-comment"># Resources: postgresql (primary + replica), mongodb, rabbitmq, valkey</span>
+          </div>
+          <div class="terminal-line">
+            <span class="terminal-comment"># Services: onboarding (3000), transaction (3001/gRPC:3011), console (8081)</span>
+          </div>
+          <div class="terminal-line">
+            <span class="terminal-prompt">➜</span> <span class="terminal-command">kubectl get hpa -n midaz</span>
+          </div>
+          <div class="terminal-line">
+            <span class="terminal-output">transaction   2-9    80%/80%   3      Running</span>
+          </div>
+          <div class="terminal-line">
+            <span class="terminal-output">onboarding   2-5    80%/80%   2      Running</span>
+          </div>
+        </div>
+      </div>
     </section>
 
+    <!-- Observability Section -->
     <section>
-      <h2>Connect with Me</h2>
-      <div class="social-links">
-        <a href="https://linkedin.com/in/victorlazari" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/victorlazari" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://x.com/victorlazari" target="_blank" rel="noopener noreferrer">X</a>
-        <a href="https://medium.com/@lazari" target="_blank" rel="noopener noreferrer">Medium</a>
-        <a href="https://dev.to/lazari" target="_blank" rel="noopener noreferrer">Dev.to</a>
-        <a href="mailto:victorlazari@me.com">Email</a>
+      <div class="section-header">
+        <div class="section-icon cloud">📊</div>
+        <h2>Observability Stack<small>// traces, metrics, logs — full visibility</small></h2>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">
+              <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" alt="OpenTelemetry">
+            </div>
+            <h3>OpenTelemetry</h3>
+          </div>
+          <p>DaemonSet collectors with k8sattributes, kubeletstats, spanmetrics connectors, and tail sampling.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">OTLP</span>
+            <span class="tech-tag orange">Traces</span>
+            <span class="tech-tag green">Metrics</span>
+            <span class="tech-tag purple">Logs</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">
+              <img src="https://www.vectorlogo.zone/logos/grafana/grafana-icon.svg" alt="Grafana">
+            </div>
+            <h3>Grafana</h3>
+          </div>
+          <p>Custom dashboards for transaction throughput, latency percentiles, and cluster health.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Dashboards</span>
+            <span class="tech-tag magenta">Alerts</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">
+              <img src="https://www.vectorlogo.zone/logos/prometheusio/prometheusio-icon.svg" alt="Prometheus">
+            </div>
+            <h3>Prometheus</h3>
+          </div>
+          <p>Service discovery, recording rules, and long-term metric storage with Thanos.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">PromQL</span>
+            <span class="tech-tag">ServiceMonitor</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">📈</div>
+            <h3>Span Metrics</h3>
+          </div>
+          <p>Histogram buckets for latency analysis: 10ms, 50ms, 100ms, 200ms, 500ms, 1s, 5s, 10s.</p>
+          <div class="tech-tags">
+            <span class="tech-tag orange">http.route</span>
+            <span class="tech-tag">http.status_code</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Layer Section -->
+    <section>
+      <div class="section-header">
+        <div class="section-icon data">🗄️</div>
+        <h2>Data Infrastructure<small>// polyglot persistence for scale</small></h2>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg" alt="PostgreSQL">
+            </div>
+            <h3>PostgreSQL</h3>
+          </div>
+          <p>Primary + replica architecture, logical replication, connection pooling with 500 max connections.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Replication</span>
+            <span class="tech-tag green">shared_buffers=2GB</span>
+            <span class="tech-tag">WAL</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" alt="MongoDB">
+            </div>
+            <h3>MongoDB</h3>
+          </div>
+          <p>Document store for flexible schemas, audit logs, and evolving data structures.</p>
+          <div class="tech-tags">
+            <span class="tech-tag purple">Documents</span>
+            <span class="tech-tag">Flexible Schema</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg" alt="Redis">
+            </div>
+            <h3>Valkey / Redis</h3>
+          </div>
+          <p>In-memory cache with LRU eviction, 640MB limit, 10K max clients for distributed locking.</p>
+          <div class="tech-tags">
+            <span class="tech-tag orange">allkeys-lru</span>
+            <span class="tech-tag">Caching</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">
+              <img src="https://www.vectorlogo.zone/logos/rabbitmq/rabbitmq-icon.svg" alt="RabbitMQ">
+            </div>
+            <h3>RabbitMQ</h3>
+          </div>
+          <p>Message broker for async processing, transaction queues, and event-driven architecture.</p>
+          <div class="tech-tags">
+            <span class="tech-tag magenta">AMQP</span>
+            <span class="tech-tag">Queues</span>
+            <span class="tech-tag">Events</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testing Section -->
+    <section>
+      <div class="section-header">
+        <div class="section-icon testing">🧪</div>
+        <h2>Performance Testing<small>// load testing & api validation</small></h2>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">
+              <img src="https://raw.githubusercontent.com/grafana/k6/master/assets/logo.svg" alt="K6">
+            </div>
+            <h3>Grafana K6</h3>
+          </div>
+          <p>Constant arrival rate testing at 100 TPS, custom metrics for transaction success rates and latency trends.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">constant-arrival-rate</span>
+            <span class="tech-tag green">100 TPS</span>
+            <span class="tech-tag orange">5m duration</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">
+              <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="Postman">
+            </div>
+            <h3>Postman</h3>
+          </div>
+          <p>API collections for Midaz, automated test suites, and environment-specific configurations.</p>
+          <div class="tech-tags">
+            <span class="tech-tag purple">Collections</span>
+            <span class="tech-tag">Environments</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">📊</div>
+            <h3>Custom Metrics</h3>
+          </div>
+          <p>transactions_sent, transactions_success, transactions_replayed, transaction_duration trends.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Counter</span>
+            <span class="tech-tag magenta">Trend</span>
+            <span class="tech-tag">Histogram</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-card-header">
+            <div class="tech-card-icon">🔄</div>
+            <h3>Test Scenarios</h3>
+          </div>
+          <p>TPS constant, ramp-up, production simulation, and decimal precision testing.</p>
+          <div class="tech-tags">
+            <span class="tech-tag orange">Ramp Up</span>
+            <span class="tech-tag">Constant Load</span>
+            <span class="tech-tag green">Soak Test</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-header">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="terminal-title">k6 — performance test</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-line">
+            <span class="terminal-prompt">➜</span> <span class="terminal-command">k6 run -e ENVIRONMENT=production 003_transactions.js</span>
+          </div>
+          <div class="terminal-line">
+            <span class="terminal-output">✓ transactions_success........: 29847  (99.49% of sent)</span>
+          </div>
+          <div class="terminal-line">
+            <span class="terminal-output">✓ transaction_duration........: avg=42.3ms p95=89.2ms p99=156ms</span>
+          </div>
+          <div class="terminal-line">
+            <span class="terminal-output">✓ http_req_duration...........: avg=41.8ms min=8.2ms max=312ms</span>
+          </div>
+          <div class="terminal-line">
+            <span class="terminal-output">✓ iterations..................: 30000  100/s</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning & Certifications Section -->
+    <section>
+      <div class="section-header">
+        <div class="section-icon learning">🎓</div>
+        <h2>Learning & Certifications<small>// continuous growth mindset</small></h2>
+      </div>
+
+      <div class="learning-summary">
+        <div class="language-badge">
+          <span>🇪🇸</span> Studying Spanish
+        </div>
+        <div class="language-badge">
+          <span>🇧🇷</span> Native Portuguese
+        </div>
+        <div class="language-badge">
+          <span>🇺🇸</span> Fluent English
+        </div>
+      </div>
+
+      <div class="course-grid">
+        <div class="course-card upcoming">
+          <div class="course-header">
+            <h3 class="course-title">Pensamento Analítico: Estratégias para Decisões Assertivas</h3>
+            <span class="course-status upcoming">Dec 2025</span>
+          </div>
+          <div class="course-provider">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+            MIT xPRO Global Alumni
+          </div>
+          <p class="course-description">Analytical thinking strategies for assertive decision-making in complex business environments.</p>
+          <div class="course-meta">
+            <span class="course-meta-item">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+              Starting this month
+            </span>
+          </div>
+        </div>
+
+        <div class="course-card completed has-cert" data-cert="certs/na_pratica_certificado.pdf" data-cert-title="Liderança Transformadora - Na Prática">
+          <div class="course-header">
+            <h3 class="course-title">Liderança Transformadora</h3>
+            <span class="course-status completed">Completed</span>
+          </div>
+          <div class="course-provider">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+            Na Prática (Anamaíra Spaggiari)
+          </div>
+          <p class="course-description">Transformative leadership course focused on strengthening leadership capacity and positive organizational impact.</p>
+          <div class="course-meta">
+            <span class="course-meta-item">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+              30 hours
+            </span>
+            <span class="course-meta-item">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+              Nov 2025
+            </span>
+          </div>
+        </div>
+
+        <div class="course-card completed">
+          <div class="course-header">
+            <h3 class="course-title">Mentoria de Oratória</h3>
+            <span class="course-status completed">Completed</span>
+          </div>
+          <div class="course-provider">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            Paulo Tristão (Mentor)
+          </div>
+          <p class="course-description">Public speaking mentorship program to enhance presentation skills and executive communication.</p>
+          <div class="course-meta">
+            <span class="course-meta-item">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              Certified
+            </span>
+          </div>
+        </div>
+
+        <div class="course-card planned">
+          <div class="course-header">
+            <h3 class="course-title">Comunicação Eficaz: Técnicas para Reuniões, Emails, Apresentações</h3>
+            <span class="course-status planned">Planned</span>
+          </div>
+          <div class="course-provider">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+            HSM & TV Globo (Ana Caroline)
+          </div>
+          <p class="course-description">Effective communication techniques for meetings, emails, and presentations in corporate environments.</p>
+          <div class="course-meta">
+            <span class="course-meta-item">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              + Certificate
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cloud & Tools Section -->
+    <section>
+      <div class="section-header">
+        <div class="section-icon tools">☁️</div>
+        <h2>Cloud & Languages<small>// multi-cloud expertise</small></h2>
+      </div>
+
+      <div class="icon-grid">
+        <a href="https://aws.amazon.com" target="_blank" class="icon-item" title="AWS">
+          <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="AWS">
+        </a>
+        <a href="https://azure.microsoft.com" target="_blank" class="icon-item" title="Azure">
+          <img src="https://www.vectorlogo.zone/logos/microsoft_azure/microsoft_azure-icon.svg" alt="Azure">
+        </a>
+        <a href="https://cloud.google.com" target="_blank" class="icon-item" title="GCP">
+          <img src="https://www.vectorlogo.zone/logos/google_cloud/google_cloud-icon.svg" alt="GCP">
+        </a>
+        <a href="https://golang.org" target="_blank" class="icon-item" title="Go">
+          <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/go/go-original.svg" alt="Go">
+        </a>
+        <a href="https://www.python.org" target="_blank" class="icon-item" title="Python">
+          <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python">
+        </a>
+        <a href="https://www.gnu.org/software/bash/" target="_blank" class="icon-item" title="Bash">
+          <img src="https://www.vectorlogo.zone/logos/gnu_bash/gnu_bash-icon.svg" alt="Bash">
+        </a>
+        <a href="https://www.typescriptlang.org" target="_blank" class="icon-item" title="TypeScript">
+          <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="TypeScript">
+        </a>
+        <a href="https://nodejs.org" target="_blank" class="icon-item" title="Node.js">
+          <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" alt="Node.js">
+        </a>
+        <a href="https://nextjs.org" target="_blank" class="icon-item" title="Next.js">
+          <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg" alt="Next.js">
+        </a>
+        <a href="https://git-scm.com" target="_blank" class="icon-item" title="Git">
+          <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="Git">
+        </a>
+        <a href="https://www.linux.org" target="_blank" class="icon-item" title="Linux">
+          <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="Linux">
+        </a>
+        <a href="https://nginx.org" target="_blank" class="icon-item" title="Nginx">
+          <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nginx/nginx-original.svg" alt="Nginx">
+        </a>
+        <a href="https://kafka.apache.org" target="_blank" class="icon-item" title="Kafka">
+          <img src="https://www.vectorlogo.zone/logos/apache_kafka/apache_kafka-icon.svg" alt="Kafka">
+        </a>
+        <a href="https://grpc.io" target="_blank" class="icon-item" title="gRPC">
+          <img src="https://www.vectorlogo.zone/logos/graboraborpc/graboraborpc-icon.svg" alt="gRPC">
+        </a>
+        <a href="https://www.jenkins.io" target="_blank" class="icon-item" title="Jenkins">
+          <img src="https://www.vectorlogo.zone/logos/jenkins/jenkins-icon.svg" alt="Jenkins">
+        </a>
+        <a href="https://github.com/features/actions" target="_blank" class="icon-item" title="GitHub Actions">
+          <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/githubactions/githubactions-original.svg" alt="GitHub Actions">
+        </a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-value">18+</div>
+          <div class="stat-label">Years in IT</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">6+</div>
+          <div class="stat-label">Years @ Dock</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">100+</div>
+          <div class="stat-label">TPS Target</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">24/7</div>
+          <div class="stat-label">Mission Critical</div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <h3>Languages and Tools:</h3>
-    <div class="icons-grid">
-      <a href="https://aws.amazon.com" target="_blank" rel="noreferrer">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="aws" width="40" height="40"/>
-      </a>
-      <a href="https://azure.microsoft.com/en-in/" target="_blank" rel="noreferrer">
-        <img src="https://www.vectorlogo.zone/logos/microsoft_azure/microsoft_azure-icon.svg" alt="azure" width="40" height="40"/>
-      </a>
-      <a href="https://www.gnu.org/software/bash/" target="_blank" rel="noreferrer">
-        <img src="https://www.vectorlogo.zone/logos/gnu_bash/gnu_bash-icon.svg" alt="bash" width="40" height="40"/>
-      </a>
-      <a href="https://getbootstrap.com" target="_blank" rel="noreferrer">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain-wordmark.svg" alt="bootstrap" width="40" height="40"/>
-      </a>
-      <a href="https://www.cprogramming.com/" target="_blank" rel="noreferrer">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="c" width="40" height="40"/>
-      </a>
-      <a href="https://cloud.google.com" target="_blank" rel="noreferrer">
-        <img src="https://www.vectorlogo.zone/logos/google_cloud/google_cloud-icon.svg" alt="gcp" width="40" height="40"/>
-      </a>
-      <a href="https://git-scm.com/" target="_blank" rel="noreferrer">
-        <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/>
-      </a>
-      <a href="https://grafana.com" target="_blank" rel="noreferrer">
-        <img src="https://www.vectorlogo.zone/logos/grafana/grafana-icon.svg" alt="grafana" width="40" height="40"/>
-      </a>
-      <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/>
-      </a>
-      <a href="https://ifttt.com/" target="_blank" rel="noreferrer">
-        <img src="https://www.vectorlogo.zone/logos/ifttt/ifttt-ar21.svg" alt="ifttt" width="40" height="40"/>
-      </a>
-      <a href="https://www.java.com" target="_blank" rel="noreferrer">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="40" height="40"/>
-      </a>
-      <a href="https://www.jenkins.io" target="_blank" rel="noreferrer">
-        <img src="https://www.vectorlogo.zone/logos/jenkins/jenkins-icon.svg" alt="jenkins" width="40" height="40"/>
-      </a>
-      <a href="https://kafka.apache.org/" target="_blank" rel="noreferrer">
-        <img src="https://www.vectorlogo.zone/logos/apache_kafka/apache_kafka-icon.svg" alt="kafka" width="40" height="40"/>
-      </a>
-      <a href="https://www.elastic.co/kibana" target="_blank" rel="noreferrer">
-        <img src="https://www.vectorlogo.zone/logos/elasticco_kibana/elasticco_kibana-icon.svg" alt="kibana" width="40" height="40"/>
-      </a>
-      <a href="https://kubernetes.io" target="_blank" rel="noreferrer">
-        <img src="https://www.vectorlogo.zone/logos/kubernetes/kubernetes-icon.svg" alt="kubernetes" width="40" height="40"/>
-      </a>
-      <a href="https://www.linux.org/" target="_blank" rel="noreferrer">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="40" height="40"/>
-      </a>
-      <a href="https://www.mongodb.com/" target="_blank" rel="noreferrer">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg" alt="mongodb" width="40" height="40"/>
-      </a>
-      <a href="https://www.microsoft.com/en-us/sql-server" target="_blank" rel="noreferrer">
-        <img src="https://www.svgrepo.com/show/303229/microsoft-sql-server-logo.svg" alt="mssql" width="40" height="40"/>
-      </a>
-      <a href="https://www.mysql.com/" target="_blank" rel="noreferrer">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="40" height="40"/>
-      </a>
-      <a href="https://www.oracle.com/" target="_blank" rel="noreferrer">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/oracle/oracle-original.svg" alt="oracle" width="40" height="40"/>
-      </a>
-      <a href="https://www.postgresql.org" target="_blank" rel="noreferrer">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg" alt="postgresql" width="40" height="40"/>
-      </a>
-      <a href="https://postman.com" target="_blank" rel="noreferrer">
-        <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="postman" width="40" height="40"/>
-      </a>
-      <a href="https://www.python.org" target="_blank" rel="noreferrer">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/>
-      </a>
-      <a href="https://redis.io" target="_blank" rel="noreferrer">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original-wordmark.svg" alt="redis" width="40" height="40"/>
-      </a>
-      <a href="https://spring.io/" target="_blank" rel="noreferrer">
-        <img src="https://www.vectorlogo.zone/logos/springio/springio-icon.svg" alt="spring" width="40" height="40"/>
-      </a>
-      <a href="https://www.sqlite.org/" target="_blank" rel="noreferrer">
-        <img src="https://www.vectorlogo.zone/logos/sqlite/sqlite-icon.svg" alt="sqlite" width="40" height="40"/>
-      </a>
-      <a href="https://zapier.com" target="_blank" rel="noreferrer">
-        <img src="https://www.vectorlogo.zone/logos/zapier/zapier-icon.svg" alt="zapier" width="40" height="40"/>
+    <div class="footer-cta">
+      <h3>Let's Build Something Amazing</h3>
+      <p>Always interested in discussing DevOps, AI tooling, and cloud-native architectures.</p>
+      <a href="mailto:victorlazari@me.com" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Get in Touch
       </a>
     </div>
 
-    <h3>Support:</h3>
-    <div class="buy-coffee">
-      <a href="https://www.buymeacoffee.com/lazari" target="_blank" rel="noopener noreferrer">
-        <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" height="50" width="210" alt="Support Lazari" />
-      </a>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/victorlazari" target="_blank" class="footer-link">LinkedIn</a>
+      <a href="https://github.com/victorlazari" target="_blank" class="footer-link">GitHub</a>
+      <a href="https://dev.to/lazari" target="_blank" class="footer-link">Dev.to</a>
+      <a href="https://www.buymeacoffee.com/lazari" target="_blank" class="footer-link">Buy Me a Coffee ☕</a>
     </div>
+
+    <p class="copyright">
+      <span>&lt;/&gt;</span> with <span>♥</span> by Victor Lazari — <span>2024</span>
+    </p>
   </footer>
+
+  <!-- Certificate Modal -->
+  <div class="cert-modal" id="certModal">
+    <div class="cert-modal-overlay" onclick="closeCertModal()"></div>
+    <div class="cert-modal-content">
+      <div class="cert-modal-header">
+        <div class="cert-modal-title">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 9h-2v2H9v-2H7v-2h2V7h2v2h2v2zm-1-8.5V8h5.5L12 2.5z"/></svg>
+          <span id="certModalTitle">Certificate</span>
+        </div>
+        <button class="cert-modal-close" onclick="closeCertModal()" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="cert-modal-body">
+        <iframe id="certIframe" src="" title="Certificate"></iframe>
+      </div>
+      <div class="cert-modal-footer">
+        <button class="cert-btn cert-btn-secondary" onclick="closeCertModal()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          Close
+        </button>
+        <a id="certDownload" href="" download class="cert-btn cert-btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Download PDF
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Certificate Modal Functions
+    const certModal = document.getElementById('certModal');
+    const certIframe = document.getElementById('certIframe');
+    const certModalTitle = document.getElementById('certModalTitle');
+    const certDownload = document.getElementById('certDownload');
+
+    function openCertModal(certPath, certTitle) {
+      certIframe.src = certPath;
+      certModalTitle.textContent = certTitle || 'Certificate';
+      certDownload.href = certPath;
+      certModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCertModal() {
+      certModal.classList.remove('active');
+      document.body.style.overflow = '';
+      // Clear iframe after animation
+      setTimeout(() => {
+        certIframe.src = '';
+      }, 300);
+    }
+
+    // Close on ESC key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && certModal.classList.contains('active')) {
+        closeCertModal();
+      }
+    });
+
+    // Add click handlers to course cards with certificates
+    document.querySelectorAll('.course-card.has-cert').forEach(card => {
+      card.addEventListener('click', () => {
+        const certPath = card.dataset.cert;
+        const certTitle = card.dataset.certTitle;
+        if (certPath) {
+          openCertModal(certPath, certTitle);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
